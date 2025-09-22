@@ -6,7 +6,7 @@ namespace Tests\Unit\Services;
 
 use App\Service\EmailService;
 use App\Service\InvoiceService;
-use App\Service\PaymentGatewayService;
+use App\Service\StripePayment;
 use App\Service\SalesTaxService;
 use PHPUnit\Framework\TestCase;
 
@@ -16,7 +16,7 @@ class InvoiceServiceTest extends TestCase
     {
         $salesTaxServiceMock = $this->createMock(SalesTaxService::class);
         $EmailServiceMock = $this->createMock(EmailService::class);
-        $PaymentGatewayServiceMock = $this->createMock(PaymentGatewayService::class);
+        $PaymentGatewayServiceMock = $this->createMock(StripePayment::class);
 
         $PaymentGatewayServiceMock->method('charge')->willReturn(true);
 
@@ -38,7 +38,7 @@ class InvoiceServiceTest extends TestCase
     {
         $salesTaxServiceMock = $this->createMock(SalesTaxService::class);
         $EmailServiceMock = $this->createMock(EmailService::class);
-        $PaymentGatewayServiceMock = $this->createMock(PaymentGatewayService::class);
+        $PaymentGatewayServiceMock = $this->createMock(StripePayment::class);
 
         $PaymentGatewayServiceMock->method('charge')->willReturn(true);
 

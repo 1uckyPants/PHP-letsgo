@@ -5,14 +5,26 @@ declare(strict_types = 1);
 namespace App;
 
 use App\Exceptions\RouteNotFoundException;
+use App\Service\EmailService;
+use App\Service\InvoiceService;
+use App\Service\PaddlePayment;
+use App\Service\StripePayment;
+use App\Service\PaymentGatewayServiceInterface;
+use App\Service\SalesTaxService;
 
 class App
 {
     private static DB $db;
-
-    public function __construct(protected Router $router, protected array $request, protected Config $config)
-    {
+    public function __construct(
+        protected Container $container,
+        protected Router $router,
+        protected array $request,
+        protected Config $config
+    ) {
         static::$db = new DB($config->db ?? []);
+
+        $this->container->set(
+            PaymentGatewayServiceInterface::class, PaddlePayment::class);
     }
 
     public static function db(): DB

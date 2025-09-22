@@ -8,7 +8,7 @@ class InvoiceService
 {
     public function __construct(
         protected SalesTaxService $salesTaxService,
-        protected PaymentGatewayService $paymentGatewayService,
+        protected PaddlePayment $paymentGetway,
         protected EmailService $emailService
     ) {
     }
@@ -19,12 +19,14 @@ class InvoiceService
         $tax = $this->salesTaxService->calculate($amount, $customer);
 
         // 2. process invoice
-        if (!$this->paymentGatewayService->charge($customer, $amount, $tax)) {
+        if (!$this->paymentGetway->charge($customer, $amount, $tax)) {
             return false;
         }
 
         // 3. send receipt
         $this->emailService->send($customer, 'receipt');
+
+        echo 'Invoice has been processed<br />';
 
         return true;
     }

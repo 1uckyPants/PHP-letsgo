@@ -33,6 +33,7 @@ class ComposerStaticInit7422faf8f33d1f1cdfca8767e0ffc0f4
         ),
         'P' => 
         array (
+            'Psr\\Container\\' => 14,
             'PhpParser\\' => 10,
             'PhpOption\\' => 10,
         ),
@@ -80,6 +81,10 @@ class ComposerStaticInit7422faf8f33d1f1cdfca8767e0ffc0f4
         array (
             0 => __DIR__ . '/..' . '/ramsey/collection/src',
         ),
+        'Psr\\Container\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/psr/container/src',
+        ),
         'PhpParser\\' => 
         array (
             0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
@@ -122,6 +127,10 @@ class ComposerStaticInit7422faf8f33d1f1cdfca8767e0ffc0f4
         'App\\Models\\Model' => __DIR__ . '/../..' . '/app/Models/Model.php',
         'App\\Models\\UpLoadModel' => __DIR__ . '/../..' . '/app/Models/UpLoadModel.php',
         'App\\Router' => __DIR__ . '/../..' . '/app/Router.php',
+        'App\\Service\\EmailService' => __DIR__ . '/../..' . '/app/Service/EmailService.php',
+        'App\\Service\\InvoiceService' => __DIR__ . '/../..' . '/app/Service/InvoiceService.php',
+        'App\\Service\\PaymentGatewayService' => __DIR__ . '/../..' . '/app/Service/PaymentGatewayService.php',
+        'App\\Service\\SalesTaxService' => __DIR__ . '/../..' . '/app/Service/SalesTaxService.php',
         'App\\Service\\UploadService' => __DIR__ . '/../..' . '/app/Service/UploadService.php',
         'App\\View' => __DIR__ . '/../..' . '/app/View.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
@@ -1547,6 +1556,9 @@ class ComposerStaticInit7422faf8f33d1f1cdfca8767e0ffc0f4
         'PhpParser\\PrettyPrinter\\Standard' => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser/PrettyPrinter/Standard.php',
         'PhpParser\\Token' => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser/Token.php',
         'PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/PhpToken.php',
+        'Psr\\Container\\ContainerExceptionInterface' => __DIR__ . '/..' . '/psr/container/src/ContainerExceptionInterface.php',
+        'Psr\\Container\\ContainerInterface' => __DIR__ . '/..' . '/psr/container/src/ContainerInterface.php',
+        'Psr\\Container\\NotFoundExceptionInterface' => __DIR__ . '/..' . '/psr/container/src/NotFoundExceptionInterface.php',
         'Ramsey\\Collection\\AbstractArray' => __DIR__ . '/..' . '/ramsey/collection/src/AbstractArray.php',
         'Ramsey\\Collection\\AbstractCollection' => __DIR__ . '/..' . '/ramsey/collection/src/AbstractCollection.php',
         'Ramsey\\Collection\\AbstractSet' => __DIR__ . '/..' . '/ramsey/collection/src/AbstractSet.php',
@@ -1912,6 +1924,7 @@ class ComposerStaticInit7422faf8f33d1f1cdfca8767e0ffc0f4
         'Symfony\\Polyfill\\Php80\\PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/PhpToken.php',
         'Tests\\DataProviders\\RouterDataProvider' => __DIR__ . '/../..' . '/tests/DataProviders/RouterDataProvider.php',
         'Tests\\Unit\\RouterTest' => __DIR__ . '/../..' . '/tests/Unit/RouterTest.php',
+        'Tests\\Unit\\Services\\InvoiceServiceTest' => __DIR__ . '/../..' . '/tests/Unit/Services/InvoiceServiceTest.php',
         'TheSeer\\Tokenizer\\Exception' => __DIR__ . '/..' . '/theseer/tokenizer/src/Exception.php',
         'TheSeer\\Tokenizer\\NamespaceUri' => __DIR__ . '/..' . '/theseer/tokenizer/src/NamespaceUri.php',
         'TheSeer\\Tokenizer\\NamespaceUriException' => __DIR__ . '/..' . '/theseer/tokenizer/src/NamespaceUriException.php',
