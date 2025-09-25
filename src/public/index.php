@@ -5,10 +5,10 @@ declare(strict_types = 1);
 use App\App;
 use App\Config;
 use App\Container;
+use App\Controllers\GeneratorExampleController;
 use App\Controllers\HomeController;
 use App\Controllers\UpLoadController;
 use App\Router;
-use App\Controllers\GeneratorExampleController;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -21,11 +21,21 @@ define('VIEW_PATH', __DIR__ . '/../views');
 $container = new Container();
 $router = new Router($container);
 
-$router
-    ->get('/', [HomeController::class, 'index'])
-    ->post('/upload', [UpLoadController::class, 'upload'])
-    ->get('/viewTransaction', [UpLoadController::class, 'giveTransaction'])
-    ->get('/examples/genetator', [GeneratorExampleController::class, 'index']);
+$router->registerRoutesFromControllerAttributes(
+    [
+        HomeController::class,
+        GeneratorExampleController::class,
+
+    ]
+);
+
+echo '<pre>';
+print_r($router->routes());
+echo '<pre>';
+//$router
+//    ->get('/', [HomeController::class, 'index'])
+//    ->post('/upload', [UpLoadController::class, 'upload'])
+//    ->get('/viewTransaction', [UpLoadController::class, 'giveTransaction']);
 
 (new App(
     $container,
@@ -34,9 +44,3 @@ $router
     new Config($_ENV)
 ))->run();
 
-function formatDollarAmount (float $amount): string
-{
-    $isNegative = $amount < 0;
-
-    return ($isNegative ? '-' : '') . '$' . number_format(abs($amount), 2);
-}
