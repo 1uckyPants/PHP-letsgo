@@ -15,18 +15,18 @@ class Router
     {
     }
 
-    public function registerRoutesFromControllerAttributes(array $controllers): void
+    public function registerRoutesFromControllerAttributes(array $controllers)
     {
-        foreach ($controllers as $controller) {
+        foreach($controllers as $controller) {
             $reflectionController = new \ReflectionClass($controller);
 
-            foreach ($reflectionController->getMethods() as $method) {
+            foreach($reflectionController->getMethods() as $method) {
                 $attributes = $method->getAttributes(Route::class, \ReflectionAttribute::IS_INSTANCEOF);
 
-                foreach ($attributes as $attribute) {
+                foreach($attributes as $attribute) {
                     $route = $attribute->newInstance();
 
-                    $this->register($route->method, $route->routePath, [$controller, $method->getName()]);
+                    $this->register($route->method->value, $route->routePath, [$controller, $method->getName()]);
                 }
             }
         }
@@ -67,15 +67,13 @@ class Router
             return call_user_func($action);
         }
 
-        if (is_array($action)) {
-            [$class, $method] = $action;
+        [$class, $method] = $action;
 
-            if (class_exists($class)) {
-                $class = $this->container->get($class);
+        if (class_exists($class)) {
+            $class = $this->container->get($class);
 
-                if (method_exists($class, $method)) {
-                    return call_user_func_array([$class, $method], []);
-                }
+            if (method_exists($class, $method)) {
+                return call_user_func_array([$class, $method], []);
             }
         }
 

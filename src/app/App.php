@@ -11,6 +11,7 @@ use App\Service\PaddlePayment;
 use App\Service\StripePayment;
 use App\Service\PaymentGatewayServiceInterface;
 use App\Service\SalesTaxService;
+use Symfony\Component\Mailer\MailerInterface;
 
 class App
 {
@@ -23,8 +24,8 @@ class App
     ) {
         static::$db = new DB($config->db ?? []);
 
-        $this->container->set(
-            PaymentGatewayServiceInterface::class, PaddlePayment::class);
+        $this->container->set(PaymentGatewayServiceInterface::class, PaddlePayment::class);
+        $this->container->set(MailerInterface::class, fn() => new CustomMailer($config->mailer['dsn']));
     }
 
     public static function db(): DB

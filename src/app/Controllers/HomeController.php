@@ -6,21 +6,20 @@ namespace App\Controllers;
 
 use App\Attributes\Get;
 use App\Attributes\Post;
+use App\Attributes\Put;
 use App\Attributes\Route;
-use App\Container;
+use App\Enums\HttpMethod;
 use App\Service\InvoiceService;
 use App\View;
-use App\App;
 
 class HomeController
 {
     public function __construct(private InvoiceService $invoiceService)
     {
-
     }
 
-    #[Get(routePath: '/home')]
     #[Get('/')]
+    #[Route('/home', HttpMethod::Head)]
     public function index(): View
     {
         $this->invoiceService->process([], 25);
@@ -28,13 +27,13 @@ class HomeController
         return View::make('index');
     }
 
-    #[Get('/')]
+    #[Post('/')]
     public function store()
     {
 
     }
 
-    #[Post('/')]
+    #[Put('/')]
     public function update()
     {
 
