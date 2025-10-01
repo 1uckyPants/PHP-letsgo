@@ -11,26 +11,40 @@ use App\Service\PaddlePayment;
 use App\Service\StripePayment;
 use App\Service\PaymentGatewayServiceInterface;
 use App\Service\SalesTaxService;
+use Dotenv\Dotenv;
 use Symfony\Component\Mailer\MailerInterface;
 
 class App
 {
     private static DB $db;
+    private Config $config;
+
     public function __construct(
         protected Container $container,
-        protected Router $router,
-        protected array $request,
-        protected Config $config
+        protected ?Router $router = null,
+        protected array $request = [],
     ) {
-        static::$db = new DB($config->db ?? []);
 
-        $this->container->set(PaymentGatewayServiceInterface::class, PaddlePayment::class);
-        $this->container->set(MailerInterface::class, fn() => new CustomMailer($config->mailer['dsn']));
     }
 
     public static function db(): DB
     {
         return static::$db;
+    }
+
+    public function boot(): static
+    {
+        $dotenv = Dotenv::createImmutable(dirname(__DIR__));
+        $dotenv->load();
+
+        $this->config = new Config($_ENV);
+
+        static::$db = new DB($this->config->db ?? []);
+
+        $this->container->set(PaymentGatewayServiceInterface::class, PaddlePayment::class);
+        $this->container->set(MailerInterface::class, fn() => new CustomMailer($this->config->mailer['dsn']));
+
+        return $this;
     }
 
     public function run()

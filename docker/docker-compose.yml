@@ -9,8 +9,7 @@ services:
     restart: always
     working_dir: /var/www/
     volumes:
-          - ../src:/var/www
-          - ./nginx/php.ini:/usr/local/etc/php/php.ini
+      - ../:/var/www
   nginx:
     image: nginx:latest
     container_name: programwithgio-nginx
@@ -18,7 +17,7 @@ services:
     ports:
     - "8000:80"
     volumes:
-      - ../src:/var/www
+      - ../:/var/www
       - ./nginx:/etc/nginx/conf.d
   db:
     container_name: programwithgio-db
@@ -39,3 +38,9 @@ services:
     ports:
       - "8025:8025"
       - "1025:1025"
+  cron:
+    container_name: programwithgio-cron
+    build: ./cron
+    volumes:
+      - ../:/var/www
+      - ./log/cron:/var/log/cron

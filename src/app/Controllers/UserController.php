@@ -10,14 +10,11 @@ use App\View;
 use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mailer\Transport;
+use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 
 class UserController
 {
-    public function __construct(protected MailerInterface $mailer)
-    {
-    }
-
     #[Get('/users/create')]
     public function creat(): View
     {
@@ -34,15 +31,14 @@ class UserController
         $text = View::make('email/textEmail')->render();
         $html = View::make('email/htmlEmail')->render();
 
-        $email = (new Email())
-            ->from('support@example.com')
-            ->to($email)
-            ->subject('Welcome!')
-            ->attach('Hello World!', 'welcome.txt')
-            ->text($text)
-            ->html($html);
+        (new \App\Models\Email())->queue(
+            new Address($email),
+            new Address('support@example.com', 'Support'),
+            'Welcome!',
+            $html,
+            $text
+        );
 
-        $this->mailer->send($email);
     }
 }
 
